@@ -83,9 +83,9 @@
 
   <path class="ld" d="M435,212 L435,268"/>
   <rect class="agent" x="360" y="270" width="150" height="66" rx="6"/>
-  <text class="t h" x="435" y="291" text-anchor="middle">coder</text>
-  <text class="s" x="435" y="309" text-anchor="middle">Task 단위 구현</text>
-  <text class="s" x="435" y="325" text-anchor="middle">파일 수 두 자릿수일 때만</text>
+  <text class="t h" x="435" y="291" text-anchor="middle">general-purpose</text>
+  <text class="s" x="435" y="309" text-anchor="middle">작업 문서만 받아 구현</text>
+  <text class="s" x="435" y="325" text-anchor="middle">Claude Code 기본 에이전트</text>
 
   <path class="ld" d="M605,212 L605,268"/>
   <rect class="agent" x="530" y="270" width="150" height="66" rx="6"/>
