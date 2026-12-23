@@ -7,10 +7,9 @@
 ## 이 문서가 만들어진 순서
 
 1. `/baton:draft 도서 대출 준비를 취소할 수 있게 해 줘` — 질문 하나(예약 순번)에 사람이 답하고, 게이트1에서 멈춰요.
-2. `/clear`로 대화를 비워요. 구현은 작업 문서만 보고 해요.
-3. `/baton:implement loan-cancel-ready` — 구현이 끝나면 inspect가 이어서 리뷰하고, 게이트2에서 멈춰요.
-4. 사람이 `## 인계`의 사람 테스트를 직접 해 봐요.
-5. `/baton:signoff loan-cancel-ready` — 테스트 결과를 기록하고 문서를 `done/`으로 옮겨요.
+2. `/baton:implement loan-cancel-ready` — 계획 대화를 못 본 에이전트가 작업 문서만 보고 구현해요. 끝나면 inspect가 이어서 리뷰하고, 게이트2에서 멈춰요.
+3. 사람이 `## 인계`의 사람 테스트를 직접 해 봐요.
+4. `/baton:signoff loan-cancel-ready` — 테스트 결과를 기록하고 문서를 `done/`으로 옮겨요.
 
 ## 절마다 쓴 단계와 볼 곳
 
@@ -18,7 +17,7 @@
 |---|---|---|
 | 헤더 · `## 배경` · `## Spec` · `## 계획` | draft | `검증 수단:`·`준비:`와 Task의 Verify가 implement가 실행할 수 있는 명령의 전부예요. 이 예시는 `준비: 없음`이에요 |
 | `## 검증` | draft (doubter) | 처음 Verify는 버튼을 조건 없이 그려도 통과했어요. doubter가 이것을 잡았고, draft가 `확인:`으로 바꿨어요 |
-| `## 구현 메모` | draft | 새 세션의 구현자가 다시 찾느라 헤맬 것만 적었어요 |
+| `## 구현 메모` | draft | 계획 대화를 못 본 구현자가 다시 찾느라 헤맬 것만 적었어요 |
 | `## 구현` | implement, inspect | `loan-history.ts`는 계획에 없던 파일이라 `### 계획 밖 변경`에 남았어요. `### 수정 1회차`는 inspect가 블로커를 고친 기록이에요 |
 | `## 리뷰 1회차` · `## 리뷰 2회차` | inspect (reviewer) | reviewer는 diff와 AC만 받았어요. 1회차에서 사서 권한 확인이 빠진 것을 Critical로 잡았어요. 2회차는 새 reviewer가 고친 부분만 봤어요 |
 | `## 인계` | inspect (게이트2), signoff | 게이트2에서 사람에게 보인 글과 같아요. 사람 테스트는 Spec의 1번에 구현·리뷰에서 드러난 2번·3번을 더했어요. `결과` 열은 signoff가 채웠어요 |

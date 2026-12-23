@@ -31,7 +31,7 @@
   <rect class="read" x="30" y="132" width="920" height="40" rx="5"/>
   <text class="t" x="45" y="157">자가검증 (호출부 · 형제 요소 · 짝 파일)</text>
   <text class="t" x="420" y="157">바꾼 것의 주변이 맞다</text>
-  <text class="s" x="700" y="157">implement 메인 · 읽기</text>
+  <text class="s" x="700" y="157">구현 에이전트 · 읽기</text>
 
   <!-- 빌드 -->
   <rect class="auto" x="30" y="180" width="920" height="40" rx="5"/>
