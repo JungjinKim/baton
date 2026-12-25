@@ -160,7 +160,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
   /baton:signoff <slug> 1 y, 2 n, 3 안 함
   ```
 
-- 화면 확인은 선택이에요. 하려면 브라우저를 다루는 도구 ego(`ego-browser`)나 Aside(`aside`)가 있어야 해요. Aside는 시크릿 창이 하나 열려 있어야 연결돼요. 쓸 수 있는 브라우저 도구가 하나도 없으면 새로 설치하지 않고, 확인하지 못한 화면을 사람이 테스트할 항목으로 넘겨요.
+- 화면 확인은 선택이에요. 브라우저를 다루는 도구 ego(`ego-browser`)와 Aside(`aside`)를 함께 쓰고, 하나만 있으면 그 하나로 해요. Aside는 시크릿 창이 하나 열려 있어야 연결돼요. 둘 다 쓸 수 없으면 이미 있는 다른 브라우저 도구를 써요. 쓸 수 있는 브라우저 도구가 하나도 없으면 새로 설치하지 않고, 확인하지 못한 화면을 사람이 테스트할 항목으로 넘겨요.
 
 ## 더 알고 싶다면
 
@@ -169,6 +169,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | 단계마다 무엇을, 왜 하는지 | [`docs/guide.md`](docs/guide.md) 4~7장 |
 | 낯선 용어 (AC, Verify, 블로커…) | [`docs/guide.md`](docs/guide.md) 11장 |
 | 규칙이 왜 그렇게 생겼는지 (계기·버전 이력) | [`docs/design-notes.md`](docs/design-notes.md) |
+| 어디까지 맡겨도 되는지 (막아 주는 것과 못 막는 것) | [`docs/security.md`](docs/security.md) |
 | 규칙 원문 | `skills/*/SKILL.md`, `agents/*.md` (묶음 규칙은 `skills/draft/BUNDLE.md`, 화면 확인 규칙은 `skills/draft/SCREEN.md`·`skills/inspect/SCREEN.md`) |
 
 ## 안에서는 이렇게 돌아가요
