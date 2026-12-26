@@ -182,7 +182,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | `reviewer` | inspect | 바뀐 코드(diff)와 완료 기준만 받아 리뷰해요 |
 | `checker` | survey | survey가 쓴 문서가 실제 코드와 맞는지 확인해요 |
 
-규칙을 고쳤다면 `claude plugin validate . --strict`로 한 번 확인해 주세요.
+규칙을 고쳤다면 `claude plugin validate .`로 한 번 확인해 주세요. 저장소 맨 위의 `CLAUDE.md` 때문에 경고가 하나 나오는데, 그 하나뿐이면 괜찮아요.
 
 ## 라이선스
 
