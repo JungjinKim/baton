@@ -137,7 +137,7 @@ AI가 코드를 읽어 보고, 답에 따라 결과가 달라지는 것만 물�
 계획에 없던 설치·배포·DB 변경·외부 호출이 필요해지면, 실행하지 않고 멈춰서 물어봐요. 파일을 읽거나 `git status`처럼 아무것도 바꾸지 않는 확인은 따로 묻지 않아요.
 
 **구현은 계획 대화를 못 본 에이전트가 해요.**
-implement는 구현을 Claude Code의 기본 에이전트(`general-purpose`)에 맡겨요. 이 에이전트는 작업 문서, `docs/agent/` 문서, 코드만 보고 일해요. 그래서 `/clear`를 하지 않아도 계획할 때의 가정이 구현에 섞이지 않고, 문서에 빠진 게 있으면 드러나요. 대신 중간에 물어볼 수 없어서, 막히면 멈추고 이유를 알려 줘요.
+implement는 구현을 이 대화를 넘겨받지 않은 새 에이전트에 맡겨요(Claude Code에서는 기본 에이전트 `general-purpose`). 이 에이전트는 작업 문서, `docs/agent/` 문서, 코드만 보고 일해요. 그래서 `/clear`를 하지 않아도 계획할 때의 가정이 구현에 섞이지 않고, 문서에 빠진 게 있으면 드러나요. 대신 중간에 물어볼 수 없어서, 막히면 멈추고 이유를 알려 줘요.
 
 **AI가 스스로 부를 수 있는 건 두 가지뿐이에요.**
 구현이 끝난 뒤의 리뷰(inspect)와, 세션을 넘길 때의 인계(handoff)예요. 나머지는 사람만 부를 수 있어요. 리뷰는 걸리는 것이 없으면 마무리 기록까지 해요. 그 조건은 [`docs/guide.md`](docs/guide.md) 6.7절에 있어요.
@@ -174,6 +174,15 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 
 - 화면 확인은 선택이에요. 브라우저를 다루는 도구 ego(`ego-browser`)와 Aside(`aside`)를 함께 쓰고, 하나만 있으면 그 하나로 해요. Aside는 시크릿 창이 하나 열려 있어야 연결돼요. 둘 다 쓸 수 없으면 이미 있는 다른 브라우저 도구를 써요. 쓸 수 있는 브라우저 도구가 하나도 없으면 새로 설치하지 않고, 확인하지 못한 화면을 사람이 테스트할 항목으로 넘겨요.
 
+## Codex에서 쓸 때
+
+스킬 글은 Claude Code 전용 기능에 기대지 않게 썼어요. Codex CLI 0.180.0에서 `skills/` 아래 폴더들을 프로젝트의 `.agents/skills/`에 복사해, 계획부터 자동 마무리까지 도는 것을 확인했어요. Claude Code와 다른 점은 이래요.
+
+- 스킬을 부르는 표기가 달라요. `/baton:draft` 대신 `$draft`로 불러요. 안내문에 나오는 명령도 그 표기로 바뀌어 나와요.
+- 리뷰를 맡는 도우미 에이전트가 읽기 전용으로 묶이지 않아요. "읽기만 한다"는 지시만 받고, 그렇게 돌았다는 것이 작업 문서에 적혀요.
+- 사람만 부르는 스킬 넷(survey, draft, implement, signoff)은 스킬 폴더 안의 설정 파일(`agents/openai.yaml`)로 Codex가 스스로 부르지 못하게 해 뒀어요.
+- 작업 문서 폴더는 Codex에서도 `.claude/work/`예요.
+
 ## 더 알고 싶다면
 
 | 궁금한 것 | 여기를 보세요 |
@@ -182,11 +191,11 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | 낯선 용어 (AC, Verify, 블로커…) | [`docs/guide.md`](docs/guide.md) 11장 |
 | 규칙이 왜 그렇게 생겼는지 (계기·버전 이력) | [`docs/design-notes.md`](docs/design-notes.md) |
 | 어디까지 맡겨도 되는지 (막아 주는 것과 못 막는 것) | [`docs/security.md`](docs/security.md) |
-| 규칙 원문 | `skills/*/SKILL.md`, `agents/*.md` (묶음 규칙은 `skills/draft/BUNDLE.md`, 화면 확인 규칙은 `skills/draft/SCREEN.md`·`skills/inspect/SCREEN.md`) |
+| 규칙 원문 | `skills/*/SKILL.md`, `agents/*.md` (묶음 규칙은 `skills/draft/BUNDLE.md`, 화면 확인 규칙은 `skills/draft/SCREEN.md`·`skills/inspect/SCREEN.md`, 자동 마무리 규칙은 `skills/inspect/CLOSE.md`, 검토 에이전트의 지시는 `skills/draft/DOUBTER.md`·`skills/inspect/REVIEWER.md`·`skills/survey/CHECKER.md`) |
 
 ## 안에서는 이렇게 돌아가요
 
-스킬 6개와, 스킬이 일을 나눠 맡기는 도우미 에이전트 3개로 이뤄져 있어요. 구현과 화면 확인은 따로 만든 에이전트 없이 `general-purpose`에 맡겨요.
+스킬 6개와, 스킬이 일을 나눠 맡기는 도우미 에이전트 3개로 이뤄져 있어요. 구현과 화면 확인은 따로 만든 에이전트 없이 새 에이전트(Claude Code에서는 `general-purpose`)에 맡겨요. 도우미 에이전트가 따를 지시는 스킬 폴더에 있고, `agents/` 폴더의 파일은 읽기 도구만 주는 설정과 그 지시 파일의 위치만 담아요.
 
 | 에이전트 | 누가 부르나요 | 하는 일 |
 |---|---|---|
