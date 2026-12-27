@@ -17,7 +17,7 @@
 
   <!-- 사람 테스트 -->
   <rect class="human" x="30" y="36" width="920" height="40" rx="5"/>
-  <text class="t" x="45" y="61">사람 테스트 (게이트2 표, signoff가 y/n/안 함 수집)</text>
+  <text class="t" x="45" y="61">사람 테스트 (게이트2 표, 자동 종결이면 보고의 표)</text>
   <text class="t" x="420" y="61">돌려 보니 맞다</text>
   <text class="s" x="700" y="61">사람 · 실제 실행</text>
 

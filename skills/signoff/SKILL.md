@@ -1,6 +1,6 @@
 ---
 name: signoff
-description: baton 체인 4단계(종결). 사람만 호출하며 호출 자체가 게이트2 통과 의사다. 사람 테스트 결과를 세션 안에서 항목별로 수집·기록하고 커밋 초안 확정, 작업 이력 기록, 문서 이동까지 한다.
+description: baton 체인 4단계(종결). 사람만 호출한다. 게이트2에서 멈춘 작업을 사람이 테스트한 뒤 부르며, 호출 자체가 게이트2 통과 의사다. 사람 테스트 결과를 세션 안에서 항목별로 수집·기록하고 커밋 초안 확정, 작업 이력 기록, 문서 이동까지 한다.
 argument-hint: "[slug] [테스트 결과 | 커밋까지]"
 arguments: [slug]
 disable-model-invocation: true

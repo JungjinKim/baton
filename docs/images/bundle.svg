@@ -41,7 +41,7 @@
   <rect class="doc" x="30" y="150" width="280" height="72" rx="5"/>
   <text class="t h" x="45" y="171">작업A.md  (지금 만든다)</text>
   <text class="s" x="45" y="191">draft → 게이트1 → implement →</text>
-  <text class="s" x="45" y="208">inspect → 게이트2 → signoff</text>
+  <text class="s" x="45" y="208">inspect → 종결 (걸리면 게이트2)</text>
 
   <path class="ln" d="M310,186 L360,186"/>
   <text class="s" x="335" y="176" text-anchor="middle">[x]</text>
@@ -60,6 +60,6 @@
   <text class="s" x="705" y="208">B와 순서는 사람이 고른다</text>
 
   <text class="s" x="30" y="262">지금 만드는 것은 묶음 문서와 첫 작업 문서뿐이다. 뒤 작업의 문서는 앞 작업이 끝난 뒤의 코드를 보고 쓴다.</text>
-  <text class="s" x="30" y="282">작업마다 게이트1·게이트2를 따로 지나고 따로 커밋한다. signoff가 묶음 문서의 줄을 [x]로 바꾸고 다음에 부를 수 있는 작업을 안내한다.</text>
+  <text class="s" x="30" y="282">작업마다 게이트1을 따로 지나고 따로 커밋한다. 종결할 때 묶음 문서의 줄을 [x]로 바꾸고 다음에 부를 수 있는 작업을 안내한다.</text>
   <text class="s" x="30" y="302">작업 추가·취소·선행 변경은 /baton:draft {묶음 이름} … 으로 묶음 문서의 [ ] 줄만 고친다.</text>
 </svg>
