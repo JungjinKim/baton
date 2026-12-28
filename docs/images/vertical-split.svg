@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+  <rect width="100%" height="100%" fill="#ffffff"/>
   <style>
     .bad  { fill:#fbeeee; stroke:#c0504d; stroke-width:1.3; }
     .good { fill:#eef7ee; stroke:#4e9a51; stroke-width:1.3; }

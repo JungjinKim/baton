@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="310" viewBox="0 0 920 310" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+  <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
@@ -42,7 +43,7 @@
   <text class="s" x="575" y="165">못 보는 것: 대화 · 저자의 설명 · 의도</text>
   <text class="s" x="575" y="190">도구: Read · Grep · Glob (편집·셸·위임 없음)</text>
   <text class="s" x="575" y="215">판정: 실패 시나리오를 한 줄로 댈 수 있을 때만</text>
-  <text class="s" x="575" y="240">출력: 블로커/보강/과잉/의문 + 파일:라인</text>
+  <text class="s" x="575" y="240">출력: 등급을 붙인 지적 · 의문 + 파일:라인</text>
 
   <text class="s" x="30" y="292">저자의 가정이 검토에 섞이지 않는다. 문서와 diff에 없는 것은 없는 것으로 본다. 그래서 문서의 구멍이 드러난다.</text>
 </svg>
