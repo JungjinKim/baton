@@ -197,7 +197,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | 단계마다 무엇을, 왜 하는지 | [작업 흐름 안내](docs/guide.md) 4~7장 |
 | 낯선 용어 (AC, Verify, 블로커…) | [작업 흐름 안내](docs/guide.md) 11장 |
 | 규칙이 왜 그렇게 생겼는지 (계기·버전 이력) | [설계 노트](docs/design-notes.md) |
-| 어디까지 맡겨도 되는지 (막아 주는 것과 못 막는 것) | [보안 문서](docs/security.md) |
+| 어디까지 맡겨도 되는지 (막아 주는 것과 못 막는 것) | [보안 문서](docs/safety.md) |
 | 규칙 원문 | `skills/*/SKILL.md`, `agents/*.md` (묶음 규칙은 `skills/draft/BUNDLE.md`, 화면 확인 규칙은 `skills/draft/SCREEN.md`·`skills/inspect/SCREEN.md`, 자동 마무리 규칙은 `skills/inspect/CLOSE.md`, 검토 에이전트의 지시는 `skills/draft/DOUBTER.md`·`skills/inspect/REVIEWER.md`·`skills/survey/CHECKER.md`) |
 
 ## 스킬 6개와 에이전트 3개
