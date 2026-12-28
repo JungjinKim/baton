@@ -1,120 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="414" viewBox="0 0 1040 414" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="524" viewBox="0 0 960 524" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
-    </marker>
-    <marker id="arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
-    </marker>
-    <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#d98b1a"/>
-    </marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4656"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9780c"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a8492"/></marker>
   </defs>
   <style>
-    .skill { fill:#eef3fb; stroke:#3b6fb6; stroke-width:1.5; }
-    .gate  { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; }
-    .gate2 { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; stroke-dasharray:5 4; }
+    .lane-h { fill:#fff6e9; }
+    .lane-b { fill:#f1f5fb; }
+    .lane-a { fill:#f4f5f6; }
+    .skill { fill:#ffffff; stroke:#3b6fb6; stroke-width:1.5; }
+    .gate  { fill:#ffffff; stroke:#d98b1a; stroke-width:2; }
     .done  { fill:#eef7ee; stroke:#4e9a51; stroke-width:1.5; }
-    .agent { fill:#f4f4f4; stroke:#888; stroke-width:1.2; stroke-dasharray:4 3; }
-    .prep  { fill:#f7f7f7; stroke:#aaa; stroke-width:1.2; stroke-dasharray:4 3; }
-    .t  { fill:#222; }
-    .s  { fill:#555; font-size:11px; }
-    .h  { font-weight:bold; font-size:14px; }
-    .ln { stroke:#444; stroke-width:1.5; fill:none; marker-end:url(#arrow); }
-    .ld { stroke:#888; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arrow-d); marker-start:url(#arrow-d); }
-    .ld1{ stroke:#888; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arrow-d); }
-    .lg { stroke:#d98b1a; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#arrow-g); }
+    .agent { fill:#ffffff; stroke:#7a8492; stroke-width:1.3; }
+    .maybe { stroke-dasharray:5 4; }
+    .h  { fill:#1d2733; font-weight:bold; font-size:15px; }
+    .s  { fill:#4a5563; font-size:12.5px; }
+    .lh { fill:#8a5200; font-weight:bold; font-size:14px; }
+    .lb { fill:#2b558f; font-weight:bold; font-size:14px; }
+    .la { fill:#4a5563; font-weight:bold; font-size:14px; }
+    .ln { stroke:#3a4656; stroke-width:1.6; fill:none; marker-end:url(#a); }
+    .lg { stroke:#c9780c; stroke-width:1.8; fill:none; marker-end:url(#g); }
+    .ld { stroke:#7a8492; stroke-width:1.3; fill:none; marker-end:url(#d); marker-start:url(#d); }
+    .l1 { stroke:#7a8492; stroke-width:1.3; fill:none; stroke-dasharray:5 4; marker-end:url(#d); }
   </style>
 
-  <!-- 준비 단계 -->
-  <rect class="prep" x="30" y="20" width="150" height="50" rx="6"/>
-  <text class="t h" x="105" y="40" text-anchor="middle">0 survey (선택)</text>
-  <text class="s" x="105" y="58" text-anchor="middle">docs/agent 문서 생성</text>
-  <path class="ld1" d="M105,70 L105,128"/>
-  <text class="s" x="112" y="104">gotchas·overview·commands</text>
+  <rect class="lane-h" x="12" y="12" width="936" height="112" rx="12"/>
+  <text class="lh" x="32" y="40">사람</text>
+  <rect class="lane-b" x="12" y="136" width="936" height="222" rx="12"/>
+  <text class="lb" x="32" y="164">스킬</text>
+  <rect class="lane-a" x="12" y="370" width="936" height="112" rx="12"/>
+  <text class="la" x="928" y="432" text-anchor="end">에이전트</text>
+  <text class="s" x="928" y="452" text-anchor="end">대화를 못 본 채 일한다</text>
+
+  <!-- survey -->
+  <rect class="skill maybe" x="32" y="180" width="116" height="50" rx="10"/>
+  <text class="h" x="90" y="201" text-anchor="middle">0 survey</text>
+  <text class="s" x="90" y="219" text-anchor="middle">프로젝트 문서</text>
+  <path class="l1" d="M90,230 L90,263"/>
 
   <!-- 1 draft -->
-  <rect class="skill" x="30" y="130" width="150" height="80" rx="6"/>
-  <text class="t h" x="105" y="155" text-anchor="middle">1 draft</text>
-  <text class="s" x="105" y="176" text-anchor="middle">파악 · 질문 · Spec · 계획</text>
-  <text class="s" x="105" y="196" text-anchor="middle">단계: 계획</text>
-
-  <path class="ln" d="M180,170 L200,170"/>
-
-  <!-- 게이트1 -->
-  <rect class="gate" x="200" y="140" width="140" height="60" rx="30"/>
-  <text class="t h" x="270" y="160" text-anchor="middle">게이트1</text>
-  <text class="s" x="270" y="176" text-anchor="middle">사람이 읽고</text>
-  <text class="s" x="270" y="190" text-anchor="middle">/baton:implement 호출</text>
-
-  <path class="ln" d="M340,170 L360,170"/>
+  <rect class="skill" x="32" y="266" width="154" height="78" rx="10"/>
+  <text class="h" x="109" y="290" text-anchor="middle">1 draft</text>
+  <text class="s" x="109" y="311" text-anchor="middle">Spec(시나리오) · 계획</text>
+  <text class="s" x="109" y="331" text-anchor="middle">단계: 계획</text>
 
   <!-- 2 implement -->
-  <rect class="skill" x="360" y="130" width="150" height="80" rx="6"/>
-  <text class="t h" x="435" y="155" text-anchor="middle">2 implement</text>
-  <text class="s" x="435" y="176" text-anchor="middle">Task 구현 · Verify · 빌드</text>
-  <text class="s" x="435" y="196" text-anchor="middle">단계: 구현</text>
-
-  <path class="ln" d="M510,170 L530,170"/>
-  <text class="s" x="520" y="124" text-anchor="middle">자동 호출</text>
+  <rect class="skill" x="262" y="266" width="150" height="78" rx="10"/>
+  <text class="h" x="337" y="290" text-anchor="middle">2 implement</text>
+  <text class="s" x="337" y="311" text-anchor="middle">구현 · Verify · 빌드</text>
+  <text class="s" x="337" y="331" text-anchor="middle">단계: 구현</text>
+  <path class="ln" d="M412,305 L474,305"/>
+  <text class="s" x="443" y="296" text-anchor="middle">자동</text>
 
   <!-- 3 inspect -->
-  <rect class="skill" x="530" y="130" width="150" height="80" rx="6"/>
-  <text class="t h" x="605" y="155" text-anchor="middle">3 inspect</text>
-  <text class="s" x="605" y="176" text-anchor="middle">fresh 리뷰 → 블로커 수정</text>
-  <text class="s" x="605" y="196" text-anchor="middle">단계: 리뷰 → 승인대기</text>
-
-  <!-- 기본 길: 자동 종결 -->
-  <path class="ln" d="M680,170 L858,170"/>
-  <text class="s" x="769" y="161" text-anchor="middle">걸리는 것이 없으면</text>
-  <text class="s" x="769" y="187" text-anchor="middle">inspect가 이어서 종결(자동 종결)</text>
+  <rect class="skill" x="476" y="266" width="168" height="78" rx="10"/>
+  <text class="h" x="560" y="290" text-anchor="middle">3 inspect</text>
+  <text class="s" x="560" y="311" text-anchor="middle">리뷰 · 수정 · 화면 확인</text>
+  <text class="s" x="560" y="331" text-anchor="middle">단계: 리뷰 → 승인대기</text>
+  <path class="ln" d="M644,305 L776,305"/>
+  <text class="s" x="711" y="296" text-anchor="middle">걸리는 것이 없으면</text>
+  <text class="s" x="711" y="324" text-anchor="middle">자동 종결</text>
 
   <!-- 완료 -->
-  <rect class="done" x="860" y="130" width="150" height="80" rx="6"/>
-  <text class="t h" x="935" y="155" text-anchor="middle">완료</text>
-  <text class="s" x="935" y="176" text-anchor="middle">작업 이력 · 보고</text>
-  <text class="s" x="935" y="196" text-anchor="middle">단계: 완료 → done/</text>
+  <rect class="done" x="778" y="266" width="150" height="78" rx="10"/>
+  <text class="h" x="853" y="290" text-anchor="middle">완료</text>
+  <text class="s" x="853" y="311" text-anchor="middle">작업 이력 · 보고</text>
+  <text class="s" x="853" y="331" text-anchor="middle">단계: 완료 → done/</text>
 
-  <!-- 멈추는 길: 게이트2, 4 signoff -->
-  <path class="lg" d="M605,130 L605,48 L688,48"/>
-  <text class="s" x="595" y="44" text-anchor="end">걸리는 것이 있거나</text>
-  <text class="s" x="595" y="60" text-anchor="end">계획 때 그렇게 정했으면</text>
-  <rect class="gate2" x="690" y="18" width="140" height="60" rx="30"/>
-  <text class="t h" x="760" y="38" text-anchor="middle">게이트2</text>
-  <text class="s" x="760" y="54" text-anchor="middle">사람이 테스트하고</text>
-  <text class="s" x="760" y="68" text-anchor="middle">/baton:signoff 호출</text>
-  <path class="lg" d="M830,48 L858,48"/>
-  <rect class="skill" x="860" y="18" width="150" height="60" rx="6"/>
-  <text class="t h" x="935" y="43" text-anchor="middle">4 signoff</text>
-  <text class="s" x="935" y="63" text-anchor="middle">테스트 결과 기록</text>
-  <path class="lg" d="M935,78 L935,128"/>
+  <!-- 4 signoff -->
+  <rect class="skill" x="734" y="180" width="194" height="50" rx="10"/>
+  <text class="h" x="831" y="201" text-anchor="middle">4 signoff</text>
+  <text class="s" x="831" y="219" text-anchor="middle">사람 테스트 결과를 기록</text>
+  <path class="lg maybe" d="M853,230 L853,263"/>
+
+  <!-- 게이트1 -->
+  <rect class="gate" x="130" y="32" width="188" height="70" rx="18"/>
+  <text class="h" x="224" y="60" text-anchor="middle">게이트1: 계획 승인</text>
+  <text class="s" x="224" y="82" text-anchor="middle">/baton:implement 호출</text>
+  <path class="lg" d="M168,266 L168,105"/>
+  <path class="lg" d="M290,102 L290,263"/>
+
+  <!-- 게이트2 -->
+  <rect class="gate maybe" x="600" y="32" width="188" height="70" rx="18"/>
+  <text class="h" x="694" y="60" text-anchor="middle">게이트2: 결과 확인</text>
+  <text class="s" x="694" y="82" text-anchor="middle">/baton:signoff 호출</text>
+  <path class="lg maybe" d="M626,266 L626,105"/>
+  <path class="lg maybe" d="M760,102 L760,177"/>
+  <text class="s" x="588" y="62" text-anchor="end">걸리는 것이 있거나</text>
+  <text class="s" x="588" y="81" text-anchor="end">계획 때 그렇게 정했을 때만</text>
 
   <!-- 에이전트 -->
-  <path class="ld" d="M105,212 L105,268"/>
-  <rect class="agent" x="30" y="270" width="150" height="66" rx="6"/>
-  <text class="t h" x="105" y="291" text-anchor="middle">doubter (fresh)</text>
-  <text class="s" x="105" y="309" text-anchor="middle">Spec·계획 반증</text>
-  <text class="s" x="105" y="325" text-anchor="middle">정규 규모만</text>
+  <rect class="agent" x="32" y="394" width="154" height="70" rx="10"/>
+  <text class="h" x="109" y="417" text-anchor="middle">doubter</text>
+  <text class="s" x="109" y="437" text-anchor="middle">계획을 반박한다</text>
+  <text class="s" x="109" y="454" text-anchor="middle">정규 규모만</text>
+  <path class="ld" d="M109,347 L109,391"/>
 
-  <path class="ld" d="M435,212 L435,268"/>
-  <rect class="agent" x="360" y="270" width="150" height="66" rx="6"/>
-  <text class="t h" x="435" y="291" text-anchor="middle">새 에이전트</text>
-  <text class="s" x="435" y="309" text-anchor="middle">작업 문서만 받아 구현</text>
-  <text class="s" x="435" y="325" text-anchor="middle">계획 대화를 못 본다</text>
+  <rect class="agent" x="262" y="394" width="150" height="70" rx="10"/>
+  <text class="h" x="337" y="417" text-anchor="middle">새 에이전트</text>
+  <text class="s" x="337" y="437" text-anchor="middle">작업 문서만 보고</text>
+  <text class="s" x="337" y="454" text-anchor="middle">구현한다</text>
+  <path class="ld" d="M337,347 L337,391"/>
 
-  <path class="ld" d="M605,212 L605,268"/>
-  <rect class="agent" x="530" y="270" width="150" height="66" rx="6"/>
-  <text class="t h" x="605" y="291" text-anchor="middle">reviewer (fresh)</text>
-  <text class="s" x="605" y="309" text-anchor="middle">diff + AC만 받아 리뷰</text>
-  <text class="s" x="605" y="325" text-anchor="middle">6각도 · 정적 판단</text>
+  <rect class="agent" x="430" y="394" width="150" height="70" rx="10"/>
+  <text class="h" x="505" y="417" text-anchor="middle">reviewer</text>
+  <text class="s" x="505" y="437" text-anchor="middle">diff와 AC만 보고</text>
+  <text class="s" x="505" y="454" text-anchor="middle">리뷰한다</text>
+  <path class="ld" d="M505,347 L505,391"/>
 
-  <!-- 범례 -->
-  <rect class="skill" x="30" y="366" width="18" height="14" rx="3"/>
-  <text class="s" x="54" y="377">스킬: 사람이 부른다 (inspect만 implement가 자동으로)</text>
-  <rect class="gate" x="430" y="366" width="18" height="14" rx="7"/>
-  <text class="s" x="454" y="377">게이트: 사람이 불러야 넘어간다</text>
-  <rect class="agent" x="700" y="366" width="18" height="14" rx="3"/>
-  <text class="s" x="724" y="377">에이전트: 스킬이 부른다. 대화를 못 본 fresh</text>
-  <text class="s" x="54" y="399">실선은 기본 길, 주황 점선은 멈출 때만 가는 길이다. 게이트1에서는 늘 멈춘다.</text>
+  <rect class="agent maybe" x="596" y="394" width="164" height="70" rx="10"/>
+  <text class="h" x="678" y="417" text-anchor="middle">새 에이전트</text>
+  <text class="s" x="678" y="437" text-anchor="middle">시나리오대로 화면 확인</text>
+  <text class="s" x="678" y="454" text-anchor="middle">고른 작업만</text>
+  <path class="ld maybe" d="M620,347 L620,391"/>
+
+  <text class="s" x="32" y="507">스킬은 사람이 부른다. inspect만 implement가 자동으로 부른다. 점선은 선택하거나 멈출 때만 가는 길이다.</text>
 </svg>

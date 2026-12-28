@@ -1,63 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
-    </marker>
-    <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#d98b1a"/>
-    </marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4656"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9780c"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
   </defs>
   <style>
-    .step { fill:#eef3fb; stroke:#3b6fb6; stroke-width:1.5; }
-    .gate { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; }
-    .gate2{ fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; stroke-dasharray:5 4; }
-    .t  { fill:#222; }
-    .s  { fill:#555; font-size:12px; }
-    .h  { font-weight:bold; font-size:16px; }
-    .g  { font-weight:bold; font-size:14px; }
-    .ln { stroke:#444; stroke-width:1.5; fill:none; marker-end:url(#arrow); }
-    .lg { stroke:#d98b1a; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#arrow-g); }
+    .lane-h { fill:#fff6e9; }
+    .lane-b { fill:#f1f5fb; }
+    .step  { fill:#ffffff; stroke:#3b6fb6; stroke-width:1.5; }
+    .gate  { fill:#ffffff; stroke:#d98b1a; stroke-width:2; }
+    .maybe { stroke-dasharray:5 4; }
+    .h  { fill:#1d2733; font-weight:bold; font-size:18px; }
+    .g  { fill:#1d2733; font-weight:bold; font-size:16px; }
+    .s  { fill:#4a5563; font-size:13px; }
+    .lh { fill:#8a5200; font-weight:bold; font-size:14px; }
+    .lb { fill:#2b558f; font-weight:bold; font-size:14px; }
+    .ln { stroke:#3a4656; stroke-width:1.6; fill:none; marker-end:url(#a); }
+    .lg { stroke:#c9780c; stroke-width:1.8; fill:none; marker-end:url(#g); }
+    .lo { stroke:#3b6fb6; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#b); }
   </style>
 
-  <!-- 계획 -->
-  <rect class="step" x="20" y="40" width="140" height="70" rx="6"/>
-  <text class="t h" x="90" y="70" text-anchor="middle">계획</text>
-  <text class="s" x="90" y="92" text-anchor="middle">작업 문서를 써요</text>
-  <path class="ln" d="M160,75 L188,75"/>
+  <!-- 사람 -->
+  <rect class="lane-h" x="12" y="12" width="856" height="116" rx="12"/>
+  <text class="lh" x="32" y="40">사람</text>
+  <!-- baton -->
+  <rect class="lane-b" x="12" y="140" width="856" height="252" rx="12"/>
+  <text class="lb" x="32" y="168">baton</text>
+
+  <!-- 네 단계 -->
+  <rect class="step" x="32" y="186" width="148" height="72" rx="10"/>
+  <text class="h" x="106" y="217" text-anchor="middle">계획</text>
+  <text class="s" x="106" y="240" text-anchor="middle">작업 문서를 써요</text>
+
+  <rect class="step" x="252" y="186" width="140" height="72" rx="10"/>
+  <text class="h" x="322" y="217" text-anchor="middle">구현</text>
+  <text class="s" x="322" y="240" text-anchor="middle">문서대로 만들어요</text>
+
+  <rect class="step" x="444" y="186" width="148" height="72" rx="10"/>
+  <text class="h" x="518" y="217" text-anchor="middle">리뷰</text>
+  <text class="s" x="518" y="240" text-anchor="middle">다른 에이전트가 봐요</text>
+
+  <rect class="step" x="708" y="186" width="140" height="72" rx="10"/>
+  <text class="h" x="778" y="217" text-anchor="middle">마무리</text>
+  <text class="s" x="778" y="240" text-anchor="middle">기록하고 보고해요</text>
+
+  <path class="ln" d="M392,222 L442,222"/>
+  <path class="ln" d="M592,222 L706,222"/>
+  <text class="s" x="649" y="197" text-anchor="middle">걸리는 것이</text>
+  <text class="s" x="649" y="213" text-anchor="middle">없으면</text>
 
   <!-- 첫 번째 게이트 -->
-  <rect class="gate" x="190" y="43" width="170" height="64" rx="32"/>
-  <text class="t g" x="275" y="70" text-anchor="middle">첫 번째 게이트</text>
-  <text class="s" x="275" y="90" text-anchor="middle">사람이 계획을 승인해요</text>
-  <path class="ln" d="M360,75 L388,75"/>
-
-  <!-- 구현 -->
-  <rect class="step" x="390" y="40" width="140" height="70" rx="6"/>
-  <text class="t h" x="460" y="70" text-anchor="middle">구현</text>
-  <text class="s" x="460" y="92" text-anchor="middle">문서대로 만들어요</text>
-  <path class="ln" d="M530,75 L558,75"/>
-
-  <!-- 리뷰 -->
-  <rect class="step" x="560" y="40" width="140" height="70" rx="6"/>
-  <text class="t h" x="630" y="70" text-anchor="middle">리뷰</text>
-  <text class="s" x="630" y="92" text-anchor="middle">다른 에이전트가 봐요</text>
-
-  <path class="ln" d="M700,75 L798,75"/>
-  <text class="s" x="749" y="50" text-anchor="middle">걸리는 것이</text>
-  <text class="s" x="749" y="66" text-anchor="middle">없으면</text>
-
-  <!-- 마무리 -->
-  <rect class="step" x="800" y="40" width="140" height="70" rx="6"/>
-  <text class="t h" x="870" y="70" text-anchor="middle">마무리</text>
-  <text class="s" x="870" y="92" text-anchor="middle">기록하고 보고해요</text>
+  <rect class="gate" x="124" y="34" width="184" height="70" rx="18"/>
+  <text class="g" x="216" y="64" text-anchor="middle">첫 번째 게이트</text>
+  <text class="s" x="216" y="87" text-anchor="middle">계획을 읽고 승인해요</text>
+  <path class="lg" d="M156,186 L156,107"/>
+  <path class="lg" d="M280,104 L280,183"/>
 
   <!-- 두 번째 게이트 -->
-  <path class="lg" d="M630,110 L630,204 L663,204"/>
-  <rect class="gate2" x="665" y="172" width="170" height="64" rx="32"/>
-  <text class="t g" x="750" y="199" text-anchor="middle">두 번째 게이트</text>
-  <text class="s" x="750" y="219" text-anchor="middle">사람이 결과를 확인해요</text>
-  <path class="lg" d="M835,204 L870,204 L870,112"/>
-  <text class="s" x="618" y="196" text-anchor="end">걸리는 것이 있거나</text>
-  <text class="s" x="618" y="214" text-anchor="end">직접 보고 마무리하겠다고 했으면</text>
+  <rect class="gate maybe" x="552" y="34" width="190" height="70" rx="18"/>
+  <text class="g" x="647" y="64" text-anchor="middle">두 번째 게이트</text>
+  <text class="s" x="647" y="87" text-anchor="middle">결과를 직접 확인해요</text>
+  <path class="lg maybe" d="M574,186 L574,107"/>
+  <path class="lg maybe" d="M722,104 L722,183"/>
+  <text class="s" x="540" y="64" text-anchor="end">걸리는 것이 있거나</text>
+  <text class="s" x="540" y="84" text-anchor="end">직접 보겠다고 했을 때만</text>
+
+  <!-- 화면 확인을 고른 작업 -->
+  <rect class="step maybe" x="32" y="308" width="148" height="62" rx="10"/>
+  <text class="g" x="106" y="334" text-anchor="middle">화면 시나리오</text>
+  <text class="s" x="106" y="355" text-anchor="middle">눌러 볼 것을 적어요</text>
+  <path class="lo" d="M106,258 L106,305"/>
+  <path class="lo" d="M180,339 L441,339"/>
+  <text class="s" x="311" y="329" text-anchor="middle">화면 확인을 고른 작업에서만</text>
+  <text class="s" x="311" y="360" text-anchor="middle">승인받은 시나리오를 그대로 써요</text>
+  <rect class="step maybe" x="444" y="308" width="148" height="62" rx="10"/>
+  <text class="g" x="518" y="334" text-anchor="middle">화면 확인</text>
+  <text class="s" x="518" y="355" text-anchor="middle">브라우저로 눌러 봐요</text>
+  <path class="lo" d="M518,261 L518,305" marker-start="url(#b)"/>
 </svg>
