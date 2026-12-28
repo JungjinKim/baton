@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="414" viewBox="0 0 1040 414" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+  <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
@@ -6,10 +7,15 @@
     <marker id="arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
     </marker>
+    <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b1a"/>
+    </marker>
   </defs>
   <style>
     .skill { fill:#eef3fb; stroke:#3b6fb6; stroke-width:1.5; }
     .gate  { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; }
+    .gate2 { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; stroke-dasharray:5 4; }
+    .done  { fill:#eef7ee; stroke:#4e9a51; stroke-width:1.5; }
     .agent { fill:#f4f4f4; stroke:#888; stroke-width:1.2; stroke-dasharray:4 3; }
     .prep  { fill:#f7f7f7; stroke:#aaa; stroke-width:1.2; stroke-dasharray:4 3; }
     .t  { fill:#222; }
@@ -18,6 +24,7 @@
     .ln { stroke:#444; stroke-width:1.5; fill:none; marker-end:url(#arrow); }
     .ld { stroke:#888; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arrow-d); marker-start:url(#arrow-d); }
     .ld1{ stroke:#888; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arrow-d); }
+    .lg { stroke:#d98b1a; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#arrow-g); }
   </style>
 
   <!-- 준비 단계 -->
@@ -58,21 +65,30 @@
   <text class="s" x="605" y="176" text-anchor="middle">fresh 리뷰 → 블로커 수정</text>
   <text class="s" x="605" y="196" text-anchor="middle">단계: 리뷰 → 승인대기</text>
 
-  <path class="ln" d="M680,170 L700,170"/>
+  <!-- 기본 길: 자동 종결 -->
+  <path class="ln" d="M680,170 L858,170"/>
+  <text class="s" x="769" y="161" text-anchor="middle">걸리는 것이 없으면</text>
+  <text class="s" x="769" y="187" text-anchor="middle">inspect가 이어서 종결(자동 종결)</text>
 
-  <!-- 게이트2 -->
-  <rect class="gate" x="700" y="140" width="140" height="60" rx="30"/>
-  <text class="t h" x="770" y="160" text-anchor="middle">게이트2</text>
-  <text class="s" x="770" y="176" text-anchor="middle">사람이 테스트하고</text>
-  <text class="s" x="770" y="190" text-anchor="middle">/baton:signoff 호출</text>
-
-  <path class="ln" d="M840,170 L860,170"/>
-
-  <!-- 4 signoff -->
-  <rect class="skill" x="860" y="130" width="150" height="80" rx="6"/>
-  <text class="t h" x="935" y="155" text-anchor="middle">4 signoff</text>
-  <text class="s" x="935" y="176" text-anchor="middle">테스트 결과 · 작업 이력</text>
+  <!-- 완료 -->
+  <rect class="done" x="860" y="130" width="150" height="80" rx="6"/>
+  <text class="t h" x="935" y="155" text-anchor="middle">완료</text>
+  <text class="s" x="935" y="176" text-anchor="middle">작업 이력 · 보고</text>
   <text class="s" x="935" y="196" text-anchor="middle">단계: 완료 → done/</text>
+
+  <!-- 멈추는 길: 게이트2, 4 signoff -->
+  <path class="lg" d="M605,130 L605,48 L688,48"/>
+  <text class="s" x="595" y="44" text-anchor="end">걸리는 것이 있거나</text>
+  <text class="s" x="595" y="60" text-anchor="end">계획 때 그렇게 정했으면</text>
+  <rect class="gate2" x="690" y="18" width="140" height="60" rx="30"/>
+  <text class="t h" x="760" y="38" text-anchor="middle">게이트2</text>
+  <text class="s" x="760" y="54" text-anchor="middle">사람이 테스트하고</text>
+  <text class="s" x="760" y="68" text-anchor="middle">/baton:signoff 호출</text>
+  <path class="lg" d="M830,48 L858,48"/>
+  <rect class="skill" x="860" y="18" width="150" height="60" rx="6"/>
+  <text class="t h" x="935" y="43" text-anchor="middle">4 signoff</text>
+  <text class="s" x="935" y="63" text-anchor="middle">테스트 결과 기록</text>
+  <path class="lg" d="M935,78 L935,128"/>
 
   <!-- 에이전트 -->
   <path class="ld" d="M105,212 L105,268"/>
@@ -83,9 +99,9 @@
 
   <path class="ld" d="M435,212 L435,268"/>
   <rect class="agent" x="360" y="270" width="150" height="66" rx="6"/>
-  <text class="t h" x="435" y="291" text-anchor="middle">general-purpose</text>
+  <text class="t h" x="435" y="291" text-anchor="middle">새 에이전트</text>
   <text class="s" x="435" y="309" text-anchor="middle">작업 문서만 받아 구현</text>
-  <text class="s" x="435" y="325" text-anchor="middle">Claude Code 기본 에이전트</text>
+  <text class="s" x="435" y="325" text-anchor="middle">계획 대화를 못 본다</text>
 
   <path class="ld" d="M605,212 L605,268"/>
   <rect class="agent" x="530" y="270" width="150" height="66" rx="6"/>
@@ -95,9 +111,10 @@
 
   <!-- 범례 -->
   <rect class="skill" x="30" y="366" width="18" height="14" rx="3"/>
-  <text class="s" x="54" y="377">스킬: 사람이 부른다 (inspect만 implement가 자동으로 부른다)</text>
+  <text class="s" x="54" y="377">스킬: 사람이 부른다 (inspect만 implement가 자동으로)</text>
   <rect class="gate" x="430" y="366" width="18" height="14" rx="7"/>
-  <text class="s" x="454" y="377">게이트: 사람의 호출로만 닫힌다</text>
+  <text class="s" x="454" y="377">게이트: 사람이 불러야 넘어간다</text>
   <rect class="agent" x="700" y="366" width="18" height="14" rx="3"/>
   <text class="s" x="724" y="377">에이전트: 스킬이 부른다. 대화를 못 본 fresh</text>
+  <text class="s" x="54" y="399">실선은 기본 길, 주황 점선은 멈출 때만 가는 길이다. 게이트1에서는 늘 멈춘다.</text>
 </svg>

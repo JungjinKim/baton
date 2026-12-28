@@ -9,7 +9,9 @@
 검증 수단: `npm run build` (출처: package.json scripts)
 준비: 없음
 동기화: 최신
-갱신일: 2026-11-02
+화면 확인: 안 한다(사람이 고름 — 직접 해 본다)
+마무리: 자동
+갱신일: 2026-12-28
 
 ## 배경
 - 예약 상태는 `RESERVED`(예약됨) → `READY`(대출 준비) → `ON_LOAN`(대출 중) 세 값이고, 앞 상태로 돌아가는 전이는 없다 — `src/loans/reservation-status.ts:3-7`
@@ -98,6 +100,7 @@ doubter 1사이클.
 
 ## 인계
 대출 준비 상태에서 사서가 사유를 남기고 준비를 취소할 수 있게 했고, 리뷰 2회차에서 블로커가 0이 됐다.
+자동 종결하지 않은 까닭: 계획 밖 변경이 있다(`src/loans/loan-history.ts`).
 
 무관 변경(implement 기록): `src/members/MemberList.tsx` — 이번 작업 전부터 있던 미커밋 변경. 커밋 초안에서 뺀다.
 

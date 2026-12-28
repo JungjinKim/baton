@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b1a"/>
+    </marker>
+  </defs>
+  <style>
+    .step { fill:#eef3fb; stroke:#3b6fb6; stroke-width:1.5; }
+    .gate { fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; }
+    .gate2{ fill:#fff4e5; stroke:#d98b1a; stroke-width:1.5; stroke-dasharray:5 4; }
+    .t  { fill:#222; }
+    .s  { fill:#555; font-size:12px; }
+    .h  { font-weight:bold; font-size:16px; }
+    .g  { font-weight:bold; font-size:14px; }
+    .ln { stroke:#444; stroke-width:1.5; fill:none; marker-end:url(#arrow); }
+    .lg { stroke:#d98b1a; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#arrow-g); }
+  </style>
+
+  <!-- 계획 -->
+  <rect class="step" x="20" y="40" width="140" height="70" rx="6"/>
+  <text class="t h" x="90" y="70" text-anchor="middle">계획</text>
+  <text class="s" x="90" y="92" text-anchor="middle">작업 문서를 써요</text>
+  <path class="ln" d="M160,75 L188,75"/>
+
+  <!-- 첫 번째 게이트 -->
+  <rect class="gate" x="190" y="43" width="170" height="64" rx="32"/>
+  <text class="t g" x="275" y="70" text-anchor="middle">첫 번째 게이트</text>
+  <text class="s" x="275" y="90" text-anchor="middle">사람이 계획을 승인해요</text>
+  <path class="ln" d="M360,75 L388,75"/>
+
+  <!-- 구현 -->
+  <rect class="step" x="390" y="40" width="140" height="70" rx="6"/>
+  <text class="t h" x="460" y="70" text-anchor="middle">구현</text>
+  <text class="s" x="460" y="92" text-anchor="middle">문서대로 만들어요</text>
+  <path class="ln" d="M530,75 L558,75"/>
+
+  <!-- 리뷰 -->
+  <rect class="step" x="560" y="40" width="140" height="70" rx="6"/>
+  <text class="t h" x="630" y="70" text-anchor="middle">리뷰</text>
+  <text class="s" x="630" y="92" text-anchor="middle">다른 에이전트가 봐요</text>
+
+  <path class="ln" d="M700,75 L798,75"/>
+  <text class="s" x="749" y="50" text-anchor="middle">걸리는 것이</text>
+  <text class="s" x="749" y="66" text-anchor="middle">없으면</text>
+
+  <!-- 마무리 -->
+  <rect class="step" x="800" y="40" width="140" height="70" rx="6"/>
+  <text class="t h" x="870" y="70" text-anchor="middle">마무리</text>
+  <text class="s" x="870" y="92" text-anchor="middle">기록하고 보고해요</text>
+
+  <!-- 두 번째 게이트 -->
+  <path class="lg" d="M630,110 L630,204 L663,204"/>
+  <rect class="gate2" x="665" y="172" width="170" height="64" rx="32"/>
+  <text class="t g" x="750" y="199" text-anchor="middle">두 번째 게이트</text>
+  <text class="s" x="750" y="219" text-anchor="middle">사람이 결과를 확인해요</text>
+  <path class="lg" d="M835,204 L870,204 L870,112"/>
+  <text class="s" x="618" y="196" text-anchor="end">걸리는 것이 있거나</text>
+  <text class="s" x="618" y="214" text-anchor="end">직접 보고 마무리하겠다고 했으면</text>
+</svg>
