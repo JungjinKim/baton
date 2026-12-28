@@ -1,81 +1,181 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="312" viewBox="0 0 880 312" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4656"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9780c"/></marker>
-    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+    <!-- 바통: 가운데가 원점이고 가로로 누운 막대 -->
+    <g id="baton">
+      <rect x="-27" y="-7.5" width="54" height="15" rx="7.5" fill="#f29c1f" stroke="#a85f05" stroke-width="1.4"/>
+      <rect x="-13" y="-7.5" width="4.5" height="15" fill="#a85f05" opacity="0.6"/>
+      <rect x="8.5" y="-7.5" width="4.5" height="15" fill="#a85f05" opacity="0.6"/>
+    </g>
+    <!-- 사람: 머리와 어깨. 원점은 머리 가운데 -->
+    <g id="person">
+      <circle cx="0" cy="0" r="9"/>
+      <path d="M-16,34 a16,16 0 0 1 32,0 z"/>
+    </g>
   </defs>
   <style>
     .lane-h { fill:#fff6e9; }
-    .lane-b { fill:#f1f5fb; }
-    .step  { fill:#ffffff; stroke:#3b6fb6; stroke-width:1.5; }
-    .gate  { fill:#ffffff; stroke:#d98b1a; stroke-width:2; }
-    .maybe { stroke-dasharray:5 4; }
-    .h  { fill:#1d2733; font-weight:bold; font-size:18px; }
-    .g  { fill:#1d2733; font-weight:bold; font-size:16px; }
+    .h  { fill:#1d2733; font-weight:bold; font-size:17px; }
+    .g  { fill:#1d2733; font-weight:bold; font-size:15px; }
     .s  { fill:#4a5563; font-size:13px; }
     .lh { fill:#8a5200; font-weight:bold; font-size:14px; }
     .lb { fill:#2b558f; font-weight:bold; font-size:14px; }
-    .ln { stroke:#3a4656; stroke-width:1.6; fill:none; marker-end:url(#a); }
-    .lg { stroke:#c9780c; stroke-width:1.8; fill:none; marker-end:url(#g); }
-    .lo { stroke:#3b6fb6; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#b); }
+    .track { stroke:#dfe5ee; stroke-width:10; stroke-linecap:round; fill:none; }
+    .run   { stroke:#3b6fb6; stroke-width:10; stroke-linecap:round; fill:none; }
+    .st    { fill:#ffffff; stroke:#3b6fb6; stroke-width:2.5; }
+    .st-on { fill:#3b6fb6; }
+    .gt    { fill:#ffffff; stroke:#d98b1a; stroke-width:2.5; }
+    .gt-on { fill:#f29c1f; }
+    .up    { stroke:#e9b566; stroke-width:2; fill:none; }
+    .maybe { stroke-dasharray:5 4; }
+    .who   { fill:#ffffff; stroke:#d98b1a; stroke-width:2; }
+    .who-on{ fill:#f29c1f; stroke:#a85f05; stroke-width:2; }
+    .ok    { stroke:#2e8b57; stroke-width:3.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .opt   { stroke:#3b6fb6; stroke-width:1.5; fill:none; stroke-dasharray:5 4; }
+    .sc    { fill:#3b6fb6; stroke:#ffffff; stroke-width:1.6; }
+    .optn-on { fill:#3b6fb6; stroke:#3b6fb6; stroke-width:1.6; }
+    .optn  { fill:#ffffff; stroke:#3b6fb6; stroke-width:1.5; stroke-dasharray:4 3; }
+    /* 움직임을 줄이도록 설정한 화면에서는 멈춘 그림만 보인다 */
+    @media (prefers-reduced-motion: reduce) {
+      .fx { display:none !important; }
+      .still { opacity:1 !important; }
+    }
   </style>
 
-  <!-- 사람 -->
-  <rect class="lane-h" x="12" y="12" width="856" height="116" rx="12"/>
-  <text class="lh" x="32" y="40">사람</text>
-  <!-- baton -->
-  <rect class="lane-b" x="12" y="140" width="856" height="252" rx="12"/>
-  <text class="lb" x="32" y="168">baton</text>
+  <!-- 사람 줄 -->
+  <rect class="lane-h" x="12" y="12" width="856" height="92" rx="12"/>
+  <text class="lh" x="32" y="42">사람</text>
+  <text class="lb" x="32" y="189">baton</text>
 
-  <!-- 네 단계 -->
-  <rect class="step" x="32" y="186" width="148" height="72" rx="10"/>
-  <text class="h" x="106" y="217" text-anchor="middle">계획</text>
-  <text class="s" x="106" y="240" text-anchor="middle">작업 문서를 써요</text>
+  <!-- 첫 번째 게이트: 사람이 바통을 받는 자리 -->
+  <path class="up" d="M270,168 L270,76"/>
+  <use class="who" href="#person" x="270" y="38"/>
+  <use class="fx who-on" href="#person" x="270" y="38" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.215;0.2286;0.3286;0.38;1"/>
+  </use>
+  <text class="g" x="300" y="40">첫 번째 게이트</text>
+  <text class="s" x="300" y="60">계획을 읽고 승인해요</text>
 
-  <rect class="step" x="252" y="186" width="140" height="72" rx="10"/>
-  <text class="h" x="322" y="217" text-anchor="middle">구현</text>
-  <text class="s" x="322" y="240" text-anchor="middle">문서대로 만들어요</text>
+  <!-- 두 번째 게이트: 걸릴 때만 -->
+  <path class="up maybe" d="M680,172 L680,76"/>
+  <use class="who maybe" href="#person" x="680" y="38"/>
+  <text class="g" x="708" y="40">두 번째 게이트</text>
+  <text class="s" x="708" y="59">결과를 직접 확인해요</text>
+  <text class="s" x="708" y="76">걸리는 것이 있거나</text>
+  <text class="s" x="708" y="93">직접 보겠다고 했을 때만</text>
 
-  <rect class="step" x="444" y="186" width="148" height="72" rx="10"/>
-  <text class="h" x="518" y="217" text-anchor="middle">리뷰</text>
-  <text class="s" x="518" y="240" text-anchor="middle">다른 에이전트가 봐요</text>
+  <!-- 트랙 -->
+  <path class="track" d="M110,184 L770,184"/>
+  <path class="fx run" d="M110,184 L770,184" stroke-dasharray="660 660" stroke-dashoffset="660">
+    <animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" calcMode="spline"
+      values="660;660;500;500;500;500;340;340;180;180;0;0"
+      keyTimes="0;0.0857;0.1857;0.2286;0.3286;0.3714;0.4571;0.5143;0.6;0.7429;0.8429;1"
+      keySplines="0 0 1 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1"/>
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="1;1;0" keyTimes="0;0.95;1"/>
+  </path>
+  <path class="still run" d="M110,184 L270,184">
+    <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+  </path>
 
-  <rect class="step" x="708" y="186" width="140" height="72" rx="10"/>
-  <text class="h" x="778" y="217" text-anchor="middle">마무리</text>
-  <text class="s" x="778" y="240" text-anchor="middle">기록하고 보고해요</text>
+  <!-- 네 단계와 게이트 자리 -->
+  <circle class="st" cx="110" cy="184" r="16"/>
+  <circle class="fx st-on" cx="110" cy="184" r="16" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.02;0.95;1"/>
+  </circle>
+  <circle class="still st-on" cx="110" cy="184" r="16">
+    <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+  </circle>
+  <text class="h" x="110" y="130" text-anchor="middle">계획</text>
+  <text class="s" x="110" y="150" text-anchor="middle">작업 문서를 써요</text>
 
-  <path class="ln" d="M392,222 L442,222"/>
-  <path class="ln" d="M592,222 L706,222"/>
-  <text class="s" x="649" y="197" text-anchor="middle">걸리는 것이</text>
-  <text class="s" x="649" y="213" text-anchor="middle">없으면</text>
+  <circle class="gt" cx="270" cy="184" r="16"/>
+  <circle class="fx gt-on" cx="270" cy="184" r="16" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.25;0.275;0.95;1"/>
+  </circle>
 
-  <!-- 첫 번째 게이트 -->
-  <rect class="gate" x="124" y="34" width="184" height="70" rx="18"/>
-  <text class="g" x="216" y="64" text-anchor="middle">첫 번째 게이트</text>
-  <text class="s" x="216" y="87" text-anchor="middle">계획을 읽고 승인해요</text>
-  <path class="lg" d="M156,186 L156,107"/>
-  <path class="lg" d="M280,104 L280,183"/>
+  <circle class="st" cx="430" cy="184" r="16"/>
+  <circle class="fx st-on" cx="430" cy="184" r="16" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.44;0.4571;0.95;1"/>
+  </circle>
+  <text class="h" x="430" y="130" text-anchor="middle">구현</text>
+  <text class="s" x="430" y="150" text-anchor="middle">문서대로 만들어요</text>
 
-  <!-- 두 번째 게이트 -->
-  <rect class="gate maybe" x="552" y="34" width="190" height="70" rx="18"/>
-  <text class="g" x="647" y="64" text-anchor="middle">두 번째 게이트</text>
-  <text class="s" x="647" y="87" text-anchor="middle">결과를 직접 확인해요</text>
-  <path class="lg maybe" d="M574,186 L574,107"/>
-  <path class="lg maybe" d="M722,104 L722,183"/>
-  <text class="s" x="540" y="64" text-anchor="end">걸리는 것이 있거나</text>
-  <text class="s" x="540" y="84" text-anchor="end">직접 보겠다고 했을 때만</text>
+  <circle class="st" cx="590" cy="184" r="16"/>
+  <circle class="fx st-on" cx="590" cy="184" r="16" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.585;0.6;0.95;1"/>
+  </circle>
+  <text class="h" x="590" y="130" text-anchor="middle">리뷰</text>
+  <text class="s" x="590" y="150" text-anchor="middle">다른 에이전트가 봐요</text>
+
+  <circle class="gt maybe" cx="680" cy="184" r="10"/>
+
+  <circle class="st" cx="770" cy="184" r="16"/>
+  <circle class="fx st-on" cx="770" cy="184" r="16" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.83;0.8429;0.95;1"/>
+  </circle>
+  <text class="h" x="770" y="130" text-anchor="middle">마무리</text>
+  <text class="s" x="770" y="150" text-anchor="middle">기록하고 보고해요</text>
 
   <!-- 화면 확인을 고른 작업 -->
-  <rect class="step maybe" x="32" y="308" width="148" height="62" rx="10"/>
-  <text class="g" x="106" y="334" text-anchor="middle">화면 시나리오</text>
-  <text class="s" x="106" y="355" text-anchor="middle">눌러 볼 것을 적어요</text>
-  <path class="lo" d="M106,258 L106,305"/>
-  <path class="lo" d="M180,339 L441,339"/>
-  <text class="s" x="311" y="329" text-anchor="middle">화면 확인을 고른 작업에서만</text>
-  <text class="s" x="311" y="360" text-anchor="middle">승인받은 시나리오를 그대로 써요</text>
-  <rect class="step maybe" x="444" y="308" width="148" height="62" rx="10"/>
-  <text class="g" x="518" y="334" text-anchor="middle">화면 확인</text>
-  <text class="s" x="518" y="355" text-anchor="middle">브라우저로 눌러 봐요</text>
-  <path class="lo" d="M518,261 L518,305" marker-start="url(#b)"/>
+  <path class="opt" d="M110,202 L110,236"/>
+  <path class="opt" d="M590,202 L590,236"/>
+  <path class="opt" d="M120,246 L580,246"/>
+  <circle class="optn" cx="110" cy="246" r="9"/>
+  <circle class="fx optn-on" cx="110" cy="246" r="9" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.02;0.95;1"/>
+  </circle>
+  <circle class="still optn-on" cx="110" cy="246" r="9">
+    <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+  </circle>
+  <circle class="optn" cx="590" cy="246" r="9"/>
+  <circle class="fx optn-on" cx="590" cy="246" r="9" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.668;0.675;0.95;1"/>
+  </circle>
+  <path class="fx ok" d="M606,246 l5,6 l10,-12" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.69;0.71;0.95;1"/>
+  </path>
+  <text class="g" x="96" y="276">화면 시나리오</text>
+  <text class="s" x="96" y="295">눌러 볼 것을 계획 때 적어요</text>
+  <text class="s" x="350" y="236" text-anchor="middle">화면 확인을 고른 작업에서만</text>
+  <text class="g" x="590" y="276" text-anchor="middle">화면 확인</text>
+  <text class="s" x="590" y="295" text-anchor="middle">승인받은 시나리오대로 브라우저로 눌러 봐요</text>
+
+  <!-- 승인 표시: 사람이 바통을 들고 있는 동안 나타난다 -->
+  <path class="fx ok" d="M306,92 l6,7 l12,-15" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.275;0.3286;0.37;1"/>
+  </path>
+
+  <!-- 멈춘 그림: 사람이 바통을 받아 든 장면 -->
+  <g class="still">
+    <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+    <use href="#baton" x="270" y="92"/>
+    <circle class="sc" cx="288" cy="92" r="6.5"/>
+    <path class="ok" d="M306,92 l6,7 l12,-15"/>
+  </g>
+
+  <!-- 움직이는 바통: 계획(시나리오를 싣는다) → 사람에게 올라감(멈춤, 승인) → 내려옴 → 구현 → 리뷰(시나리오로 화면 확인) → 마무리, 14초에 한 바퀴 -->
+  <g class="fx" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.02;0.95;1"/>
+    <g>
+      <use href="#baton"/>
+      <circle class="sc" cx="18" cy="0" r="6.5" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0714;0.073;0.6214;0.623;1"/>
+      </circle>
+      <animateMotion dur="14s" repeatCount="indefinite" calcMode="spline"
+        path="M110,184 L270,184 L270,92 L270,184 L430,184 L590,184 L770,184"
+        keyPoints="0;0;0.1896;0.2986;0.2986;0.4076;0.5972;0.5972;0.7867;0.7867;1;1"
+        keyTimes="0;0.0857;0.1857;0.2286;0.3286;0.3714;0.4571;0.5143;0.6;0.7429;0.8429;1"
+        keySplines="0 0 1 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1"/>
+    </g>
+  </g>
+  <!-- 계획 때 쓴 시나리오가 바통에 실린다 -->
+  <circle class="fx sc" r="6.5" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.02;0.0214;0.0714;0.073;1"/>
+    <animateMotion dur="14s" repeatCount="indefinite" calcMode="spline" path="M110,246 L110,214 Q110,184 128,184" keyPoints="0;0;1;1" keyTimes="0;0.0214;0.0714;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"/>
+  </circle>
+  <!-- 리뷰 때 그 시나리오가 화면 확인으로 내려간다 -->
+  <circle class="fx sc" r="6.5" opacity="0">
+    <animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.62;0.6214;0.6714;0.675;1"/>
+    <animateMotion dur="14s" repeatCount="indefinite" calcMode="spline" path="M608,184 Q590,184 590,214 L590,246" keyPoints="0;0;1;1" keyTimes="0;0.6214;0.6714;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"/>
+  </circle>
 </svg>
