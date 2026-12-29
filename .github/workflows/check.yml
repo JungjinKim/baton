@@ -1,0 +1,20 @@
+name: 규칙 검사
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # claude plugin validate만 쓴다. 로그인도 API 키도 필요 없다.
+      # 버전이 바뀌면 경고 문구도 바뀔 수 있어서 확인한 버전으로 고정한다.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - run: node scripts/check.mjs

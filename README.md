@@ -1,5 +1,7 @@
 # baton
 
+[![규칙 검사](https://github.com/JungjinKim/baton/actions/workflows/check.yml/badge.svg)](https://github.com/JungjinKim/baton/actions/workflows/check.yml)
+
 Claude Code(Anthropic의 터미널용 AI 코딩 도구)에게 일을 맡길 때, 중간중간 사람이 확인하면서 진행할 수 있게 도와주는 플러그인이에요.
 
 AI는 코드를 읽을 수 있어도, 이 작업이 왜 필요한지와 무엇을 바꾸면 안 되는지는 몰라요. 그건 사람이 알려 줘야 해요. baton은 사람이 알려 준 것을 작업 문서로 남기고, 사람이 그 문서를 승인한 뒤에 AI가 그 문서대로 구현하게 해요. 레거시 코드를 고치면서 직접 쓰던 작업 절차를 플러그인으로 옮긴 거예요.
@@ -210,7 +212,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | `reviewer` | inspect | 바뀐 코드(diff)와 완료 기준만 받아 리뷰해요 |
 | `checker` | survey | survey가 쓴 문서가 실제 코드와 맞는지 확인해요 |
 
-규칙을 고쳤다면 `claude plugin validate .`로 한 번 확인해 주세요. 저장소 맨 위의 `CLAUDE.md` 때문에 경고가 하나 나오고, 아이콘이 없다는 알림도 하나 나와요. 이 둘뿐이면 괜찮아요.
+규칙을 고쳤다면 `node scripts/check.mjs`로 한 번 확인해 주세요. 에이전트 설정, 버전 표기, 문서 링크처럼 서로 맞아야 하는 여덟 가지를 검사해요. 깃허브에 올릴 때마다 같은 검사가 자동으로 돌고, 결과는 이 문서 맨 위에 표시돼요.
 
 ## 라이선스
 
