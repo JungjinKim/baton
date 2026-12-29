@@ -200,6 +200,7 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | 낯선 용어 (AC, Verify, 블로커…) | [작업 흐름 안내](docs/guide.md) 11장 |
 | 규칙이 왜 그렇게 생겼는지 (계기·버전 이력) | [설계 노트](docs/design-notes.md) |
 | 어디까지 맡겨도 되는지 (막아 주는 것과 못 막는 것) | [보안 문서](docs/safety.md) |
+| 규칙대로 움직이는지 어떻게 확인했는지 | [검증 기록](docs/verification.md) |
 | 규칙 원문 | `skills/*/SKILL.md`, `agents/*.md` (묶음 규칙은 `skills/draft/BUNDLE.md`, 화면 확인 규칙은 `skills/draft/SCREEN.md`·`skills/inspect/SCREEN.md`, 자동 마무리 규칙은 `skills/inspect/CLOSE.md`, 검토 에이전트의 지시는 `skills/draft/DOUBTER.md`·`skills/inspect/REVIEWER.md`·`skills/survey/CHECKER.md`) |
 
 ## 스킬 6개와 에이전트 3개
@@ -213,6 +214,8 @@ docs/agent/                survey가 만드는 프로젝트 문서 (개요·명�
 | `checker` | survey | survey가 쓴 문서가 실제 코드와 맞는지 확인해요 |
 
 규칙을 고쳤다면 `node scripts/check.mjs`로 한 번 확인해 주세요. 에이전트 설정, 버전 표기, 문서 링크처럼 서로 맞아야 하는 여덟 가지를 검사해요. 깃허브에 올릴 때마다 같은 검사가 자동으로 돌고, 결과는 이 문서 맨 위에 표시돼요.
+
+Claude가 규칙대로 움직이는지는 연습 프로젝트에서 따로 시험해요. 문제가 없는 작업 하나와 문제를 일부러 심은 작업 다섯을 0.7.0에서 한 번씩 돌렸고, 여섯 번 모두 규칙에 적힌 대로 마무리하거나 멈췄어요. 돌리는 법과 확인하지 못한 것은 [검증 기록](docs/verification.md)에 있어요.
 
 ## 라이선스
 

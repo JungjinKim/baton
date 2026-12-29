@@ -1,0 +1,12 @@
+{
+  "name": "hello-ts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node dist/test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
